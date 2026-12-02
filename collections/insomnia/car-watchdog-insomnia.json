@@ -1,0 +1,78 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-22T00:15:00.000Z",
+  "__export_source": "car-watchdog:manual",
+  "resources": [
+    {
+      "_id": "wrk_car_watchdog",
+      "_type": "workspace",
+      "name": "Car Watchdog",
+      "description": "Monitor DoneDeal.ie and UserCarsNI.com car listings for drift",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_local",
+      "_type": "environment",
+      "name": "Local",
+      "parentId": "wrk_car_watchdog",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "search_id": "1"
+      }
+    },
+    {
+      "_id": "grp_car_watchdog",
+      "_type": "request_group",
+      "name": "Car Watchdog API",
+      "parentId": "wrk_car_watchdog"
+    },
+    {
+      "_id": "req_create_search",
+      "_type": "request",
+      "name": "Create Search",
+      "method": "POST",
+      "url": "{{ base_url }}/api/searches",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Golf diesel 1.6\",\n  \"make\": \"Volkswagen\",\n  \"model\": \"Golf\",\n  \"fuel\": \"Diesel\",\n  \"engineSize\": \"1.6\",\n  \"minAgeYears\": 0,\n  \"maxAgeYears\": 10,\n  \"notifyEmail\": \"you@example.com\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "parentId": "grp_car_watchdog",
+      "settingFollowRedirects": true,
+      "settingStoreCookies": true
+    },
+    {
+      "_id": "req_trigger_poll",
+      "_type": "request",
+      "name": "Trigger Poll",
+      "method": "POST",
+      "url": "{{ base_url }}/api/searches/{{ search_id }}/poll",
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "parentId": "grp_car_watchdog",
+      "settingFollowRedirects": true,
+      "settingStoreCookies": true
+    },
+    {
+      "_id": "req_delete_search",
+      "_type": "request",
+      "name": "Delete Search",
+      "method": "DELETE",
+      "url": "{{ base_url }}/api/searches/{{ search_id }}",
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "parentId": "grp_car_watchdog",
+      "settingFollowRedirects": true,
+      "settingStoreCookies": true
+    }
+  ]
+}
