@@ -39,19 +39,19 @@ public record ScraperProperties(
         }
 
         public String getListingLinkSelector() {
-            return null;
+            return this.listingLinkSelector;
         }
 
         public String getAdIdRegex() {
-            return null;
+            return this.adIdRegex;
         }
 
         public String getImageSelector() {
-            return null;
+            return this.imageSelector;
         }
 
         public String getNextPageSelector() {
-            return null;
+            return this.nextPageSelector;
         }
     }
 

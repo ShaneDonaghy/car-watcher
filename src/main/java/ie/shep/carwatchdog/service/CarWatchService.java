@@ -45,6 +45,7 @@ public class CarWatchService {
         return searches.save(request);
     }
 
+    @Transactional
     @Scheduled(
             fixedDelayString = "${carwatch.poll.interval}",
             initialDelayString = "${carwatch.poll.initial-delay}"
