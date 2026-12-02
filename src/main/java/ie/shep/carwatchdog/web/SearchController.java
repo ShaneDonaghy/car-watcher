@@ -2,6 +2,7 @@ package ie.shep.carwatchdog.web;
 
 import ie.shep.carwatchdog.domain.SearchDefinition;
 import ie.shep.carwatchdog.service.CarWatchService;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -32,7 +33,7 @@ public class SearchController {
     }
 
     @PostMapping
-    public ResponseEntity<SearchDefinition> create(@RequestBody CreateSearchRequest request) {
+    public ResponseEntity<SearchDefinition> create(@Valid @RequestBody CreateSearchRequest request) {
         SearchDefinition definition = new SearchDefinition();
 
         definition.setName(request.name());
