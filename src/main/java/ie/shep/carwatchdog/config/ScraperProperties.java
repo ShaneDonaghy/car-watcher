@@ -37,6 +37,22 @@ public record ScraperProperties(
         public String getBaseUrl(){
             return this.baseUrl;
         }
+
+        public String getListingLinkSelector() {
+            return null;
+        }
+
+        public String getAdIdRegex() {
+            return null;
+        }
+
+        public String getImageSelector() {
+            return null;
+        }
+
+        public String getNextPageSelector() {
+            return null;
+        }
     }
 
     public Poll getPoll() {

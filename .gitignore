@@ -1,8 +1,11 @@
 # Compiled class file
 *.class
 
+target/
+
 # IDE files
 .idea
+.DS_Store
 
 # Log file
 *.log
@@ -12,6 +15,8 @@
 
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
+
+.env
 
 # Package Files #
 *.jar

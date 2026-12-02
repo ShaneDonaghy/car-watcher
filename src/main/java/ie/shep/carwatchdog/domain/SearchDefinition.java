@@ -111,9 +111,7 @@ public class SearchDefinition {
         this.notifyEmail = notifyEmail;
     }
 
-    public String getSearchKey() {
-        return searchKey;
-    }
+    public String getSearchKey() { return searchKey; }
 
     public void setSearchKey(String searchKey) {
         this.searchKey = searchKey;
@@ -127,13 +125,9 @@ public class SearchDefinition {
         this.initialised = initialised;
     }
 
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
+    public Instant getCreatedAt() { return createdAt; }
 
-    public Instant getLastPolledAt() {
-        return lastPolledAt;
-    }
+    public Instant getLastPolledAt() { return lastPolledAt; }
 
     public void setLastPolledAt(Instant lastPolledAt) {
         this.lastPolledAt = lastPolledAt;
