@@ -22,8 +22,8 @@ public class SearchDefinition {
     private String fuel;
     private String engineSize;
 
-    private Integer minAgeYears;
-    private Integer maxAgeYears;
+    private Integer minYear;
+    private Integer maxYear;
 
     @Column(nullable = false)
     private String notifyEmail;
@@ -87,20 +87,20 @@ public class SearchDefinition {
         this.engineSize = engineSize;
     }
 
-    public Integer getMinAgeYears() {
-        return minAgeYears;
+    public Integer getMinYear() {
+        return minYear;
     }
 
-    public void setMinAgeYears(Integer minAgeYears) {
-        this.minAgeYears = minAgeYears;
+    public void setMinYear(Integer minYear) {
+        this.minYear = minYear;
     }
 
-    public Integer getMaxAgeYears() {
-        return maxAgeYears;
+    public Integer getMaxYear() {
+        return maxYear;
     }
 
-    public void setMaxAgeYears(Integer maxAgeYears) {
-        this.maxAgeYears = maxAgeYears;
+    public void setMaxYear(Integer maxYear) {
+        this.maxYear = maxYear;
     }
 
     public String getNotifyEmail() {

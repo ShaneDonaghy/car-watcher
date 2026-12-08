@@ -155,8 +155,8 @@ public class CarWatchService {
                 nullToBlank(search.getModel()),
                 nullToBlank(search.getFuel()),
                 nullToBlank(search.getEngineSize()),
-                String.valueOf(search.getMinAgeYears()),
-                String.valueOf(search.getMaxAgeYears()),
+                String.valueOf(search.getMinYear()),
+                String.valueOf(search.getMaxYear()),
                 search.getNotifyEmail()
         );
     }
