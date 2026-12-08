@@ -4,6 +4,7 @@ import ie.shep.carwatchdog.domain.SearchDefinition;
 import ie.shep.carwatchdog.service.CarWatchService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +18,8 @@ record CreateSearchRequest(
         String model,
         String fuel,
         String engineSize,
-        @Min(0) Integer minAgeYears,
-        @Min(0) Integer maxAgeYears,
+        @Min(1900) Integer minYear,
+        @Min(1900) @Max(2100) Integer maxYear,
         @Email @NotBlank String notifyEmail
 ) {}
 
@@ -41,8 +42,8 @@ public class SearchController {
         definition.setModel(request.model());
         definition.setFuel(request.fuel());
         definition.setEngineSize(request.engineSize());
-        definition.setMinAgeYears(request.minAgeYears());
-        definition.setMaxAgeYears(request.maxAgeYears());
+        definition.setMinYear(request.minYear());
+        definition.setMaxYear(request.maxYear());
         definition.setNotifyEmail(request.notifyEmail());
 
         SearchDefinition saved = service.createSearch(definition);

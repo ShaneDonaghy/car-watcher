@@ -35,7 +35,7 @@
       "url": "{{ base_url }}/api/searches",
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"name\": \"Golf diesel 1.6\",\n  \"make\": \"Volkswagen\",\n  \"model\": \"Golf\",\n  \"fuel\": \"Diesel\",\n  \"engineSize\": \"1.6\",\n  \"minAgeYears\": 0,\n  \"maxAgeYears\": 10,\n  \"notifyEmail\": \"you@example.com\"\n}"
+        "text": "{\n  \"name\": \"Golf diesel 1.6\",\n  \"make\": \"Volkswagen\",\n  \"model\": \"Golf\",\n  \"fuel\": \"Diesel\",\n  \"engineSize\": \"1.6\",\n  \"minYear\": 2014,\n  \"maxYear\": 2020,\n  \"notifyEmail\": \"you@example.com\"\n}"
       },
       "headers": [
         {

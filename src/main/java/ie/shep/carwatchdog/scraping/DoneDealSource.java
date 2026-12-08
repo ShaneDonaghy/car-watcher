@@ -46,12 +46,12 @@ public class DoneDealSource implements ListingSource {
         add(params, "fuel", search.getFuel());
         add(params, "engine", search.getEngineSize());
 
-        if (search.getMinAgeYears() != null) {
-            add(params, "min_year", String.valueOf(currentYear() - search.getMinAgeYears()));
+        if (search.getMinYear() != null) {
+            add(params, "min_year", String.valueOf(search.getMinYear()));
         }
 
-        if (search.getMaxAgeYears() != null) {
-            add(params, "max_year", String.valueOf(currentYear() - search.getMaxAgeYears()));
+        if (search.getMaxYear() != null) {
+            add(params, "max_year", String.valueOf(search.getMaxYear()));
         }
 
         if (page > 1) {
@@ -145,10 +145,6 @@ public class DoneDealSource implements ListingSource {
             }
         }
         return null;
-    }
-
-    private int currentYear() {
-        return java.time.Year.now().getValue();
     }
 
     private void sleep() {
