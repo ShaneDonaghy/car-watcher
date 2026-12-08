@@ -40,8 +40,8 @@ carwatch:
       image-selector: "img"
       next-page-selector: "a[rel='next'], a[data-testid='pagination-next']"
     usercarsni:
-      base-url: "https://www.usercarsni.com"
-      listing-link-selector: "a[href*='/car/'], a[href*='/used-cars/']"
-      ad-id-regex: "/(?:car|used-cars)/[^/]+/(\\d+)"
+      base-url: "https://www.usedcarsni.com"
+      listing-card-selector: "article.car-line"
+      listing-link-selector: "a[href]"
+      ad-id-regex: "-(\\d+)(?:\\?|$)"
       image-selector: "img"
-      next-page-selector: "a[rel='next'], .pagination a:last-child"

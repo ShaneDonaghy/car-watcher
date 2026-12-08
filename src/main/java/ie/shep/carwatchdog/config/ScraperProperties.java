@@ -26,7 +26,8 @@ public record ScraperProperties(
             String listingLinkSelector,
             String adIdRegex,
             String imageSelector,
-            String nextPageSelector
+            String nextPageSelector,
+            String listingCardSelector
     ) {
         public Site {
             if (baseUrl == null || baseUrl.isBlank()) {
@@ -52,6 +53,10 @@ public record ScraperProperties(
 
         public String getNextPageSelector() {
             return this.nextPageSelector;
+        }
+
+        public String getListingCardSelector() {
+            return this.listingCardSelector;
         }
     }
 
